@@ -1,0 +1,214 @@
+.character-card {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 280px;
+  min-height: 320px;
+  padding: 28px 18px 24px;
+  border: 4px solid #fff;
+  border-radius: 36px;
+  background: linear-gradient(180deg, #fff 0%, var(--accent-soft) 100%);
+  box-shadow:
+    0 18px 0 color-mix(in srgb, var(--accent) 35%, #fff),
+    0 24px 40px var(--glow);
+  color: #3b2a4a;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .character-card:hover {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+.character-card.is-pressed,
+.character-card:active {
+  transform: translateY(6px) scale(0.96);
+  box-shadow:
+    0 8px 0 color-mix(in srgb, var(--accent) 35%, #fff),
+    0 12px 24px var(--glow);
+}
+
+.character-card.is-leading {
+  outline: 4px solid var(--accent);
+  animation: lead-pulse 1.4s ease-in-out infinite;
+}
+
+.character-card__crown {
+  position: absolute;
+  top: 10px;
+  font-size: 28px;
+  animation: crown-bounce 0.9s ease-in-out infinite;
+}
+
+.character-card__face {
+  display: grid;
+  place-items: center;
+  width: clamp(5.2rem, 22vw, 10.5rem);
+  height: clamp(5.2rem, 22vw, 10.5rem);
+  pointer-events: none;
+}
+
+.character-face {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 0 rgba(0, 0, 0, 0.06));
+  transform-origin: center 70%;
+}
+
+.character-face--happy,
+.character-face--love,
+.character-face--wow,
+.character-face--wink,
+.character-face--tongue,
+.character-face--laugh {
+  animation: face-react 0.45s ease;
+}
+
+@keyframes face-react {
+  0% {
+    transform: scale(0.86) rotate(-8deg);
+  }
+  45% {
+    transform: scale(1.12) rotate(6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.character-card__name {
+  margin-top: 8px;
+  font-family: 'Jua', sans-serif;
+  font-size: clamp(1.05rem, 4.2vw, 1.6rem);
+}
+
+.character-card__count {
+  margin-top: 6px;
+  font-size: clamp(1.8rem, 8vw, 3.4rem);
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.character-card__hint {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: #8a7398;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.character-card__burst {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 1.4rem;
+  pointer-events: none;
+  animation: burst-up 0.7s ease-out forwards;
+  text-shadow: 0 2px 0 #fff;
+}
+
+@keyframes burst-up {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -140%) scale(1.2);
+  }
+}
+
+@keyframes lead-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 18px 0 color-mix(in srgb, var(--accent) 35%, #fff),
+      0 24px 40px var(--glow);
+  }
+  50% {
+    box-shadow:
+      0 18px 0 color-mix(in srgb, var(--accent) 35%, #fff),
+      0 28px 52px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+}
+
+@keyframes crown-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(8deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .character-card {
+    min-height: 0;
+    padding: 14px 8px 12px;
+    border-width: 3px;
+    border-radius: 24px;
+    box-shadow:
+      0 10px 0 color-mix(in srgb, var(--accent) 35%, #fff),
+      0 14px 24px var(--glow);
+  }
+
+  .character-card.is-pressed,
+  .character-card:active {
+    transform: translateY(4px) scale(0.97);
+    box-shadow:
+      0 4px 0 color-mix(in srgb, var(--accent) 35%, #fff),
+      0 8px 16px var(--glow);
+  }
+
+  .character-card.is-leading {
+    outline-width: 3px;
+  }
+
+  .character-card__crown {
+    top: 6px;
+    font-size: 22px;
+  }
+
+  .character-card__hint {
+    display: none;
+  }
+}
+
+@media (max-height: 540px) {
+  .character-card {
+    padding: 8px 6px 8px;
+    border-radius: 18px;
+  }
+
+  .character-card__name {
+    margin-top: 2px;
+    font-size: 1rem;
+  }
+
+  .character-card__count {
+    margin-top: 2px;
+    font-size: 1.5rem;
+  }
+
+  .character-card__face {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+}

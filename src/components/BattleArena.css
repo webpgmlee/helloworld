@@ -1,0 +1,59 @@
+.arena {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(8px, 2.4vw, 28px);
+  width: 100%;
+}
+
+.arena__vs {
+  flex-shrink: 0;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff4b8, #ffc94a);
+  color: #7a4a00;
+  font-family: 'Jua', sans-serif;
+  font-size: 1.4rem;
+  box-shadow:
+    0 8px 0 #e0a21a,
+    0 14px 24px rgba(224, 162, 26, 0.35);
+  z-index: 1;
+  animation: vs-pop 1.6s ease-in-out infinite;
+}
+
+@keyframes vs-pop {
+  0%,
+  100% {
+    transform: scale(1) rotate(-8deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(8deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .arena {
+    gap: 8px;
+  }
+
+  .arena__vs {
+    width: 42px;
+    height: 42px;
+    font-size: 1rem;
+    box-shadow:
+      0 5px 0 #e0a21a,
+      0 8px 16px rgba(224, 162, 26, 0.3);
+  }
+}
+
+@media (max-width: 360px) {
+  .arena__vs {
+    width: 36px;
+    height: 36px;
+    font-size: 0.85rem;
+  }
+}
